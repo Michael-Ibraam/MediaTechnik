@@ -160,9 +160,125 @@
       .service-card-3d:hover .service-icon-3d {
         animation: icon-spin-360 1.5s linear infinite;
       }
+
+      /* ===== Extra 3D & Snow FX ===== */
+      #fx-snow {
+        position: fixed; inset: 0; width: 100%; height: 100%;
+        pointer-events: none; z-index: 45;
+      }
+      #fx-spot {
+        position: fixed; left: 0; top: 0; width: 560px; height: 560px;
+        margin: -280px 0 0 -280px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(230,0,0,0.14) 0%, rgba(230,0,0,0.04) 40%, transparent 70%);
+        pointer-events: none; z-index: 30; mix-blend-mode: screen; will-change: transform;
+      }
+      .fx-orb {
+        position: absolute; border-radius: 50%; filter: blur(60px);
+        pointer-events: none; will-change: transform;
+      }
+      .fx-grid {
+        position: absolute; left: -50%; right: -50%; bottom: -10%; height: 70%;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(230,0,0,0.13) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(230,0,0,0.13) 1px, transparent 1px);
+        background-size: 60px 60px;
+        transform: perspective(500px) rotateX(62deg);
+        transform-origin: 50% 100%;
+        -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+        mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+        animation: fx-grid-move 6s linear infinite;
+      }
+      @keyframes fx-grid-move {
+        from { background-position: 0 0; }
+        to { background-position: 0 60px; }
+      }
+      .fx-tilt {
+        transition: transform 0.25s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+        will-change: transform;
+        transform-style: flat;
+      }
+      .fx-tilt::after {
+        content: ""; position: absolute; inset: 0; border-radius: inherit;
+        pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.3s ease;
+        background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.09), transparent 60%);
+      }
+      .fx-tilt:hover::after { opacity: 1; }
+      .fx-tilt:hover {
+        box-shadow: 0 30px 60px -20px rgba(230,0,0,0.35), 0 0 0 1px rgba(230,0,0,0.25);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #fx-snow, #fx-spot, .fx-grid { display: none !important; }
+      }
+
+      /* ===== 3D Icon Sculptures ===== */
+      .service-icon-3d { perspective: 420px; }
+      .service-card-3d:hover .service-icon-3d { --d: 2.6px; }
+      .fx-stack {
+        position: relative; display: inline-flex; align-items: center; justify-content: center;
+        transform-style: preserve-3d; transition: transform 0.3s ease-out; will-change: transform;
+      }
+      .fx-layer {
+        display: inline-flex; align-items: center; justify-content: center;
+        transform-style: preserve-3d;
+        transform: translateZ(calc(var(--i, 0) * var(--d, 1px)));
+        transition: transform 0.35s ease;
+      }
+      .fx-layer.fx-back { position: absolute; inset: 0; filter: brightness(0.42) saturate(0.7); }
+      .fx-wrap {
+        display: inline-flex; position: relative; perspective: 300px;
+        transform-style: preserve-3d; animation: fx-bob 3.5s ease-in-out infinite;
+      }
+      .fx-wrap .fx-stack { --d: 1.2px; }
+      .fx-wrap:hover .fx-stack { --d: 2.2px; }
+      @keyframes fx-bob {
+        0%, 100% { transform: translateY(0) rotateY(0deg); }
+        50% { transform: translateY(-3px) rotateY(14deg); }
+      }
+      .fx-shadow {
+        position: absolute; left: 50%; bottom: -7px; width: 30px; height: 8px; margin-left: -15px;
+        border-radius: 50%; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(230, 0, 0, 0.55), transparent);
+        filter: blur(2px); transform: rotateX(75deg);
+        transition: transform 0.4s ease, opacity 0.4s ease;
+      }
+      .service-card-3d:hover .fx-shadow { transform: rotateX(75deg) scale(1.35); opacity: 0.6; }
+      .fx-orbit {
+        position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+        transform-style: preserve-3d; pointer-events: none; opacity: 0.75;
+        animation: fx-orbit-spin 7s linear infinite; transition: opacity 0.4s ease;
+      }
+      .service-card-3d:hover .fx-orbit { opacity: 1; animation-duration: 2.2s; }
+      @keyframes fx-orbit-spin {
+        from { transform: rotateX(-50deg) rotateY(0deg); }
+        to { transform: rotateX(-50deg) rotateY(360deg); }
+      }
+      .fx-ring {
+        position: absolute; border-radius: 50%; border: 1px dashed rgba(230, 0, 0, 0.55);
+        transform: rotateX(90deg); pointer-events: none;
+      }
+      .fx-arm, .fx-holder {
+        position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d;
+      }
+      .fx-cube {
+        position: absolute; left: -3px; top: -3px; width: 6px; height: 6px;
+        transform-style: preserve-3d; animation: fx-cube-spin 3s linear infinite;
+      }
+      @keyframes fx-cube-spin {
+        from { transform: rotateX(0deg) rotateY(0deg); }
+        to { transform: rotateX(360deg) rotateY(360deg); }
+      }
+      .fx-face {
+        position: absolute; inset: 0;
+        background: linear-gradient(135deg, #ff4040, #8a0000);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 0 6px rgba(230, 0, 0, 0.7);
+      }
     </style>
   </head>
   <body class="bg-darkBg text-gray-100 antialiased selection:bg-brandRed selection:text-white">
+    <div id="fx-spot" aria-hidden="true"></div>
+    <canvas id="fx-snow" aria-hidden="true"></canvas>
     <header class="sticky top-0 z-50 bg-[#050505]/95 backdrop-blur-md border-b border-neutral-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
@@ -1553,6 +1669,342 @@
           }
         })();
       });
+    </script>
+
+    <script>
+      (() => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const lerp = (a, b, t) => a + (b - a) * t;
+
+        // Normalized mouse position (0..1)
+        let mxT = 0.5, myT = 0.5, mx = 0.5, my = 0.5;
+        addEventListener("pointermove", (e) => {
+          mxT = e.clientX / innerWidth;
+          myT = e.clientY / innerHeight;
+        }, { passive: true });
+
+        const spot = document.getElementById("fx-spot");
+        const canvas = document.getElementById("fx-snow");
+        const ctx = canvas.getContext("2d");
+        const home = document.getElementById("home");
+        let W = 0, H = 0, DPR = 1;
+        let flakes = [];
+
+        // Pre-rendered sprites (fast, GPU-friendly)
+        const makeSprite = (size, draw) => {
+          const c = document.createElement("canvas");
+          c.width = c.height = size;
+          draw(c.getContext("2d"), size / 2);
+          return c;
+        };
+        const glowSprite = makeSprite(64, (g, c) => {
+          const gr = g.createRadialGradient(c, c, 0, c, c, c);
+          gr.addColorStop(0, "rgba(255,255,255,1)");
+          gr.addColorStop(0.35, "rgba(255,255,255,0.55)");
+          gr.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = gr;
+          g.fillRect(0, 0, c * 2, c * 2);
+        });
+        const crystalSprite = makeSprite(96, (g, c) => {
+          g.strokeStyle = "#ffffff";
+          g.lineCap = "round";
+          g.lineWidth = 3;
+          for (let i = 0; i < 6; i++) {
+            g.save();
+            g.translate(c, c);
+            g.rotate((i * Math.PI) / 3);
+            g.beginPath();
+            g.moveTo(0, 0); g.lineTo(0, -c * 0.85);
+            g.moveTo(0, -c * 0.45); g.lineTo(-c * 0.25, -c * 0.7);
+            g.moveTo(0, -c * 0.45); g.lineTo(c * 0.25, -c * 0.7);
+            g.stroke();
+            g.restore();
+          }
+        });
+
+        const flakeTarget = () => Math.max(40, Math.min(160, Math.floor((W * H) / 9000)));
+
+        function spawn(f, init) {
+          const z = Math.random(); // depth: 0 = far, 1 = close
+          f.z = z;
+          f.x = Math.random() * W;
+          f.y = init ? Math.random() * H : -20;
+          f.vx = 0;
+          f.vy = 0.5 + z * 1.4;
+          f.ph = Math.random() * Math.PI * 2;
+          f.sw = 0.4 + Math.random() * 0.8;
+          f.rot = Math.random() * Math.PI * 2;
+          f.vr = (Math.random() - 0.5) * 0.03;
+          f.crystal = z > 0.55 && Math.random() < 0.6;
+          return f;
+        }
+
+        function resize() {
+          DPR = Math.min(devicePixelRatio || 1, 2);
+          W = innerWidth;
+          H = innerHeight;
+          canvas.width = W * DPR;
+          canvas.height = H * DPR;
+          canvas.style.width = W + "px";
+          canvas.style.height = H + "px";
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          const target = flakeTarget();
+          while (flakes.length < target) flakes.push(spawn({}, true));
+          flakes.length = Math.min(flakes.length, target);
+        }
+        addEventListener("resize", resize);
+        resize();
+
+        // 3D floating orbs + perspective grid in hero
+        const orbs = [];
+        if (home && !reduce) {
+          const defs = [
+            { css: "left:-10%; top:8%; width:380px; height:380px; background:rgba(230,0,0,0.20);", depth: 1.0 },
+            { css: "right:-8%; bottom:4%; width:300px; height:300px; background:rgba(230,0,0,0.14);", depth: 0.7 },
+            { css: "left:46%; top:52%; width:200px; height:200px; background:rgba(255,90,90,0.10);", depth: 1.3 },
+          ];
+          defs.forEach((d) => {
+            const o = document.createElement("div");
+            o.className = "fx-orb";
+            o.style.cssText = d.css;
+            o.dataset.depth = d.depth;
+            home.appendChild(o);
+            orbs.push(o);
+          });
+          const grid = document.createElement("div");
+          grid.className = "fx-grid";
+          home.appendChild(grid);
+        }
+
+        // Cursor spotlight
+        if (spot) {
+          if (!fine || reduce) spot.style.display = "none";
+        }
+
+        // 3D tilt + glare on content cards (skips forms, map, and existing 3D cards)
+        if (fine && !reduce) {
+          const cards = [...document.querySelectorAll("section .bg-cardBg, footer .bg-cardBg")].filter((el) =>
+            !el.closest(".service-card-3d") &&
+            !el.closest("form") &&
+            !el.querySelector("#dresden-map, input, select, textarea, form, iframe, canvas") &&
+            !el.parentElement.closest(".fx-tilt")
+          );
+          cards.forEach((el) => {
+            el.classList.add("fx-tilt");
+            if (getComputedStyle(el).position === "static") el.style.position = "relative";
+            el.addEventListener("pointermove", (e) => {
+              const r = el.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width;
+              const py = (e.clientY - r.top) / r.height;
+              const rx = (0.5 - py) * 10;
+              const ry = (px - 0.5) * 12;
+              el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(10px)`;
+              el.style.setProperty("--gx", px * 100 + "%");
+              el.style.setProperty("--gy", py * 100 + "%");
+            });
+            el.addEventListener("pointerleave", () => {
+              el.style.transform = "";
+            });
+          });
+        }
+
+        // Main animation loop
+        if (reduce) {
+          canvas.style.display = "none";
+          return;
+        }
+
+        let last = performance.now();
+        function frame(now) {
+          const dt = Math.min(2, (now - last) / 16.67);
+          last = now;
+
+          mx = lerp(mx, mxT, 0.06);
+          my = lerp(my, myT, 0.06);
+          const wind = (mx - 0.5) * 2; // -1 .. 1
+
+          if (spot && fine) {
+            spot.style.transform = `translate3d(${(mx * W).toFixed(1)}px, ${(my * H).toFixed(1)}px, 0)`;
+          }
+
+          orbs.forEach((o) => {
+            const d = parseFloat(o.dataset.depth);
+            const ox = (mx - 0.5) * -70 * d;
+            const oy = (my - 0.5) * -50 * d;
+            o.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, 0)`;
+          });
+
+          // Snow
+          const cursorX = mxT * W;
+          const cursorY = myT * H;
+          ctx.clearRect(0, 0, W, H);
+          for (const f of flakes) {
+            const target = wind * (0.6 + f.z * 1.8) + Math.sin(f.ph) * 0.35 * f.sw;
+            f.vx = lerp(f.vx, target, 0.02 * dt);
+            f.x += f.vx * dt;
+            f.y += f.vy * dt * (0.8 + f.z * 0.4);
+            f.ph += 0.012 * dt;
+            f.rot += f.vr * dt;
+
+            // Flakes scatter away from the cursor
+            const offX = (mx - 0.5) * -60 * (0.3 + f.z);
+            const offY = (my - 0.5) * -40 * (0.3 + f.z);
+            const dx = f.x + offX - cursorX;
+            const dy = f.y + offY - cursorY;
+            const d2 = dx * dx + dy * dy;
+            const R = 140;
+            if (d2 < R * R) {
+              const d = Math.sqrt(d2) || 1;
+              const force = (1 - d / R) * 2.2 * dt;
+              f.x += (dx / d) * force;
+              f.y += (dy / d) * force * 0.6;
+            }
+
+            if (f.y > H + 30) spawn(f, false);
+            if (f.x < -30) f.x = W + 30;
+            if (f.x > W + 30) f.x = -30;
+
+            const x = f.x + offX;
+            const y = f.y + offY;
+            ctx.globalAlpha = 0.25 + f.z * 0.6;
+            if (f.crystal) {
+              const s = 8 + f.z * 16;
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.rotate(f.rot);
+              ctx.drawImage(crystalSprite, -s / 2, -s / 2, s, s);
+              ctx.restore();
+            } else {
+              const s = 4 + f.z * 12;
+              ctx.drawImage(glowSprite, x - s / 2, y - s / 2, s, s);
+            }
+          }
+          ctx.globalAlpha = 1;
+
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
+
+    <script>
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+        // Build a stack of layers to give an object real thickness
+        function makeStack(source, layers, isEmoji) {
+          const stack = document.createElement("span");
+          stack.className = "fx-stack";
+          for (let k = 0; k < layers; k++) {
+            let layer;
+            if (isEmoji) {
+              layer = document.createElement("span");
+              layer.textContent = source;
+            } else {
+              layer = source.cloneNode(true);
+            }
+            layer.classList.add("fx-layer");
+            if (k > 0) layer.classList.add("fx-back");
+            layer.style.setProperty("--i", String(-k));
+            stack.appendChild(layer);
+          }
+          return stack;
+        }
+
+        // Cube orbiting the icon
+        function makeCube(size) {
+          const c = document.createElement("span");
+          c.className = "fx-cube";
+          c.style.width = c.style.height = size + "px";
+          c.style.left = c.style.top = -size / 2 + "px";
+          const h = size / 2;
+          const faces = [
+            `translateZ(${h}px)`,
+            `rotateY(180deg) translateZ(${h}px)`,
+            `rotateY(90deg) translateZ(${h}px)`,
+            `rotateY(-90deg) translateZ(${h}px)`,
+            `rotateX(90deg) translateZ(${h}px)`,
+            `rotateX(-90deg) translateZ(${h}px)`,
+          ];
+          faces.forEach((t) => {
+            const f = document.createElement("span");
+            f.className = "fx-face";
+            f.style.transform = t;
+            c.appendChild(f);
+          });
+          return c;
+        }
+
+        function makeOrbit(R) {
+          const orbit = document.createElement("span");
+          orbit.className = "fx-orbit";
+          const ring = document.createElement("span");
+          ring.className = "fx-ring";
+          ring.style.width = ring.style.height = 2 * R + "px";
+          ring.style.left = ring.style.top = -R + "px";
+          orbit.appendChild(ring);
+          for (let k = 0; k < 3; k++) {
+            const arm = document.createElement("span");
+            arm.className = "fx-arm";
+            arm.style.transform = `rotateY(${k * 120}deg)`;
+            const holder = document.createElement("span");
+            holder.className = "fx-holder";
+            holder.style.transform = `translateZ(${R}px)`;
+            holder.appendChild(makeCube(6));
+            arm.appendChild(holder);
+            orbit.appendChild(arm);
+          }
+          return orbit;
+        }
+
+        function makeShadow() {
+          const s = document.createElement("span");
+          s.className = "fx-shadow";
+          return s;
+        }
+
+        // Pointer tilt on the sculpture
+        function attachTilt(target, stack, maxX, maxY) {
+          if (!fine) return;
+          target.addEventListener("pointermove", (e) => {
+            const r = target.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            stack.style.transform = `rotateX(${(-py * maxX).toFixed(1)}deg) rotateY(${(px * maxY).toFixed(1)}deg) translateZ(8px)`;
+          });
+          target.addEventListener("pointerleave", () => {
+            stack.style.transform = "";
+          });
+        }
+
+        // 1) Service emoji icons: stacked emoji + orbiting cubes + ground shadow
+        document.querySelectorAll(".service-icon-3d").forEach((box) => {
+          const emoji = box.textContent.trim();
+          if (!emoji) return;
+          box.textContent = "";
+          const stack = makeStack(emoji, 6, true);
+          box.appendChild(makeShadow());
+          box.appendChild(stack);
+          box.appendChild(makeOrbit(26));
+          attachTilt(box, stack, 28, 34);
+        });
+
+        // 2) Font Awesome icons in contact boxes and hero: depth + tilt + float
+        const faTargets = document.querySelectorAll(
+          ".w-12.h-12 > i, section#home a > i:first-child, section#home .inline-flex > i"
+        );
+        faTargets.forEach((icon) => {
+          const wrap = document.createElement("span");
+          wrap.className = "fx-wrap";
+          icon.parentNode.insertBefore(wrap, icon);
+          const stack = makeStack(icon, 4, false);
+          icon.remove();
+          wrap.appendChild(stack);
+          attachTilt(wrap, stack, 35, 40);
+        });
+      })();
     </script>
   </body>
 </html>
